@@ -1,0 +1,100 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: 'Helvetica Neue', Arial, sans-serif;
+  --color-slate-50: #f8fafc;
+  --color-slate-100: #f1f5f9;
+  --color-slate-200: #e2e8f0;
+  --color-slate-300: #cbd5e1;
+  --color-slate-800: #1e293b;
+  --color-slate-900: #0f172a;
+}
+
+@layer base {
+  body {
+    @apply bg-slate-100 text-slate-800;
+  }
+}
+
+@layer components {
+  .app-container {
+    @apply grid grid-cols-1 md:grid-cols-[260px_1fr] h-screen overflow-hidden;
+  }
+
+  .sidebar {
+    @apply bg-slate-900 border-r border-slate-800 p-6 flex flex-col text-slate-400;
+  }
+
+  .main-content {
+    @apply flex flex-col overflow-y-auto bg-slate-50;
+  }
+
+  .card {
+    @apply bg-white border border-slate-200 rounded-xl p-4 shadow-sm flex items-center transition-all duration-200 hover:shadow-md mb-3;
+  }
+
+  .priority-high { @apply border-l-4 border-l-red-500; }
+  .priority-medium { @apply border-l-4 border-l-amber-500; }
+  .priority-low { @apply border-l-4 border-l-emerald-500; }
+
+  .stat-circle {
+    @apply w-12 h-12 rounded-full border-3 border-blue-500 flex items-center justify-center font-bold text-blue-500 mr-3 text-xs;
+  }
+
+  .category-item {
+    @apply flex items-center p-2.5 rounded-lg cursor-pointer mb-1 transition-all text-sm font-medium;
+  }
+  .category-item:hover, .category-item.active {
+    @apply bg-slate-800 text-white shadow-sm;
+  }
+
+  .dot { @apply w-2 h-2 rounded-full mr-3; }
+
+  .btn-primary {
+    @apply bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg font-semibold transition-all shadow-lg shadow-blue-500/20 active:scale-95;
+  }
+
+  .search-bar {
+    @apply bg-slate-100 border border-slate-200 px-4 py-2 rounded-lg w-full md:w-72 text-sm focus:bg-white focus:ring-2 focus:ring-blue-500 outline-none transition-all;
+  }
+
+  .badge {
+    @apply px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider;
+  }
+
+  /* Calendar Styles */
+  .calendar-day {
+    @apply h-28 md:h-32 border-r border-b border-slate-100 dark:border-zinc-800 p-2 overflow-hidden flex flex-col gap-1 transition-colors hover:bg-slate-50 dark:hover:bg-zinc-800/50;
+  }
+  .calendar-day.inactive {
+    @apply bg-slate-50/50 dark:bg-zinc-900/50 opacity-40;
+  }
+  .calendar-day.today {
+    @apply bg-blue-50/30 dark:bg-blue-900/10;
+  }
+  .calendar-day-header {
+    @apply text-xs font-bold text-slate-400 mb-1;
+  }
+  .today .calendar-day-header {
+    @apply text-blue-600;
+  }
+  .calendar-task-dot {
+    @apply text-[9px] font-bold px-1.5 py-0.5 rounded flex items-center gap-1 line-clamp-1 truncate;
+  }
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.3s ease-out forwards;
+}
+
+/* Dark mode overrides */
+.dark .main-content { @apply bg-zinc-950; }
+.dark .card { @apply bg-zinc-900 border-zinc-800 text-zinc-100; }
+.dark .search-bar { @apply bg-zinc-800 border-zinc-700; }
+.dark .header { @apply bg-zinc-900/80 border-b-zinc-800; }

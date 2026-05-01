@@ -1,0 +1,6 @@
+{
+  "name": "TaskManager Pro",
+  "description": "Une application de gestion de tâches évoluée avec catégories, priorités, synchronisation serveur et mode sombre.",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
+}
